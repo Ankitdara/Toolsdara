@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Percentage Calculator - Free Online Percentage Calculator | ToolsDara</title>
+  <meta name="description" content="Use this free percentage calculator to find a percentage of a number, calculate what percent one number is of another, and calculate percentage change.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="ToolsDara">
+  <link rel="canonical" href="https://toolsdara.online/percentage-calculator/">
+  <meta name="theme-color" content="#2563eb">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Percentage Calculator - Free Online Percentage Calculator">
+  <meta property="og:description" content="Calculate percentages, percentage change, discounts and more with a free mobile-friendly calculator.">
+  <meta property="og:url" content="https://toolsdara.online/percentage-calculator/">
+  <meta property="og:site_name" content="ToolsDara">
+  <meta property="og:image" content="https://toolsdara.online/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"Percentage Calculator",
+    "url":"https://toolsdara.online/percentage-calculator/",
+    "description":"Free online percentage calculator for percentage of a number, percentage comparison and percentage change.",
+    "applicationCategory":"UtilitiesApplication",
+    "operatingSystem":"Any",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+    "publisher":{"@type":"Organization","name":"ToolsDara"}
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="ToolsDara home">
+        <span class="brand-mark" aria-hidden="true">▦</span>
+        <span>ToolsDara<span class="brand-dot">.online</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/calculators/">Calculators</a>
+        <a href="/image-tools/">Image Tools</a>
+        <a href="/converters/">Converters</a>
+        <a href="/all-tools/">All Tools</a>
+        <a href="/about-us/">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode">☼</button>
+        <a class="button button-primary desktop-explore" href="/all-tools/">Explore Tools →</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container">
+        <a href="/calculators/">Calculators</a>
+        <a href="/image-tools/">Image Tools</a>
+        <a href="/converters/">Converters</a>
+        <a href="/all-tools/">All Tools</a>
+        <a href="/about-us/">About</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>›</span>
+          <a href="/calculators/">Calculators</a><span>›</span>
+          <span aria-current="page">Percentage Calculator</span>
+        </nav>
+
+        <div class="page-intro">
+          <div class="page-icon" aria-hidden="true">%</div>
+          <div>
+            <p class="eyebrow">Free online calculator</p>
+            <h1>Percentage Calculator</h1>
+            <p class="lead">Calculate percentages, find what percent one number is of another, and work out percentage change in seconds.</p>
+            <div class="trust-row">
+              <span>✓ Free to use</span>
+              <span>✓ No installation</span>
+              <span>✓ Mobile friendly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section" aria-labelledby="calculator-title">
+      <div class="container calculator-layout">
+        <article class="calculator-card" id="calculators">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">Percentage calculator</p>
+              <h2 id="calculator-title">Calculate a percentage</h2>
+            </div>
+            <span class="status-dot" aria-label="Calculator ready"></span>
+          </div>
+
+          <div class="unit-switcher" role="group" aria-label="Percentage calculation type">
+            <button class="unit-button active" type="button" data-mode="percent-of" aria-pressed="true">Percent of</button>
+            <button class="unit-button" type="button" data-mode="what-percent" aria-pressed="false">What percent?</button>
+            <button class="unit-button" type="button" data-mode="percent-change" aria-pressed="false">Percent change</button>
+          </div>
+
+          <form id="percentageForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fieldOne"><span id="fieldLabelOne">What is</span> <span id="fieldSuffixOne">%</span></label>
+                <input id="fieldOne" type="number" inputmode="decimal" step="any" placeholder="e.g. 15" autocomplete="off">
+                <small id="fieldHintOne">Enter the percentage.</small>
+              </div>
+
+              <div class="field">
+                <label for="fieldTwo"><span id="fieldLabelTwo">of</span> <span id="fieldSuffixTwo" hidden></span></label>
+                <input id="fieldTwo" type="number" inputmode="decimal" step="any" placeholder="e.g. 200" autocomplete="off">
+                <small id="fieldHintTwo">Enter the total number.</small>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-primary button-large" type="submit">Calculate →</button>
+              <button class="button button-ghost button-large" type="reset">Clear</button>
+            </div>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+          </form>
+
+          <section class="result-panel" id="resultPanel" aria-live="polite" aria-atomic="true" hidden>
+            <div class="result-number">
+              <span id="resultValue">0</span>
+              <small id="resultUnit"></small>
+            </div>
+            <div>
+              <p class="result-label">Your result</p>
+              <h3 id="resultLabel">—</h3>
+              <p id="resultMessage"></p>
+            </div>
+          </section>
+
+          <div class="reference-grid" aria-label="Common percentage formulas">
+            <div><span>Percent of</span><strong>(% ÷ 100) × number</strong></div>
+            <div><span>What percent</span><strong>(part ÷ total) × 100</strong></div>
+            <div><span>Percent change</span><strong>((new − old) ÷ |old|) × 100</strong></div>
+          </div>
+
+          <p class="disclaimer">Results are mathematical calculations. For financial, academic, or business decisions, verify inputs and apply any relevant rules or rounding requirements.</p>
+        </article>
+
+        <aside class="sidebar-stack" aria-label="Helpful percentage information">
+          <section class="info-card">
+            <h2>Quick tips</h2>
+            <ul>
+              <li>Use “Percent of” to find a percentage of a number.</li>
+              <li>Use “What percent?” to compare a part with a total.</li>
+              <li>Use “Percent change” to compare an original and new value.</li>
+            </ul>
+          </section>
+
+          <section class="info-card">
+            <h2>Need help?</h2>
+            <p>Learn the percentage formulas and see practical examples for discounts, increases, decreases and comparisons.</p>
+            <a class="text-link" href="#how-to-use">View guide →</a>
+          </section>
+
+          <section class="info-card">
+            <h2>Related tools</h2>
+            <div class="mini-links">
+              <a href="/discount-calculator/">Discount Calculator <span>→</span></a>
+              <a href="/gpa-calculator/">GPA Calculator <span>→</span></a>
+              <a href="/fraction-calculator/">Fraction Calculator <span>→</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="related-section" id="all-tools" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Explore more</p>
+            <h2 id="related-title">Related Tools</h2>
+            <p>Useful calculators and utilities for everyday tasks.</p>
+          </div>
+          <a class="text-link" href="/all-tools/">View all tools →</a>
+        </div>
+
+        <div class="tool-grid" id="tools">
+          <a class="tool-card" href="/percentage-calculator/"><span class="tool-icon green">%</span><h3>Percentage Calculator</h3><p>Calculate percentages, discounts, markups and more.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/gpa-calculator/"><span class="tool-icon purple">▣</span><h3>GPA Calculator</h3><p>Calculate GPA based on grades and credit hours.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/cgpa-calculator/"><span class="tool-icon blue">▥</span><h3>CGPA Calculator</h3><p>Find your CGPA quickly with an easy-to-use tool.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/fraction-calculator/"><span class="tool-icon orange">½</span><h3>Fraction Calculator</h3><p>Add, subtract, multiply and divide fractions.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/age-calculator/"><span class="tool-icon teal">▣</span><h3>Age Calculator</h3><p>Calculate exact age in years, months and days.</p><span class="text-link">Open Tool →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="about" aria-labelledby="about-title">
+      <div class="container content-layout">
+        <article class="prose">
+          <p class="eyebrow">About this calculator</p>
+          <h2 id="about-title">What is a percentage calculator?</h2>
+          <p>A percentage calculator makes common percentage calculations quick and easy. It can find a percentage of a number, determine what percentage one number represents of another, and calculate the percentage change between two values.</p>
+
+          <h2 id="how-to-use">How to use the percentage calculator</h2>
+          <ol>
+            <li><strong>Choose a calculation type.</strong> Select Percent of, What percent?, or Percent change.</li>
+            <li><strong>Enter your numbers.</strong> Type the values into the two fields.</li>
+            <li><strong>Calculate.</strong> Press the Calculate button to display the result.</li>
+            <li><strong>Check the formula.</strong> The formula used for the selected calculation appears below the result.</li>
+          </ol>
+
+          <h2>How do you calculate a percentage?</h2>
+          <p>To find a percentage of a number, divide the percentage by 100 and multiply by the number. For example, 15% of 200 is 30 because (15 ÷ 100) × 200 = 30.</p>
+
+          <h2>How do you find what percent one number is of another?</h2>
+          <p>Divide the part by the total and multiply the result by 100. For example, 30 is 15% of 200 because (30 ÷ 200) × 100 = 15%.</p>
+
+          <h2>How is percentage change calculated?</h2>
+          <p>Percentage change compares an original value with a new value. The formula used here is ((new value − original value) ÷ |original value|) × 100. A positive result represents an increase, while a negative result represents a decrease.</p>
+
+          <section class="faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <details>
+              <summary>Is this percentage calculator free?</summary>
+              <p>Yes. It is designed as a free client-side calculator that runs directly in your browser.</p>
+            </details>
+            <details>
+              <summary>Can I calculate discounts with this tool?</summary>
+              <p>Yes. Use Percent of to calculate the discount amount, then subtract that amount from the original price. For example, a 20% discount on $50 is $10, so the discounted price is $40.</p>
+            </details>
+            <details>
+              <summary>Can I calculate a percentage increase or decrease?</summary>
+              <p>Yes. Select Percent change, enter the original value in the first field and the new value in the second field.</p>
+            </details>
+            <details>
+              <summary>Does the calculator store my numbers?</summary>
+              <p>No server-side storage is implemented. The calculations happen in your browser.</p>
+            </details>
+          </section>
+        </article>
+
+        <aside class="quick-links" aria-label="Quick links">
+          <h2>Quick Links</h2>
+          <a href="/percentage-calculator/">Percentage Calculator <span>›</span></a>
+          <a href="/bmi-calculator/">BMI Calculator <span>›</span></a>
+          <a href="/gpa-calculator/">GPA Calculator <span>›</span></a>
+          <a href="/age-calculator/">Age Calculator <span>›</span></a>
+          <a href="#faq">FAQ <span>›</span></a>
+          <div class="did-you-know">
+            <strong>Did you know?</strong>
+            <p>Percent means “per hundred,” which is why percentage calculations commonly use 100 as the reference base.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="/">
+          <span class="brand-mark">▦</span>
+          <span>ToolsDara<span class="brand-dot">.online</span></span>
+        </a>
+        <p>Free online tools for a smarter, simpler you.</p>
+      </div>
+      <div>
+        <h2>Calculators</h2>
+        <a href="/bmi-calculator/">BMI Calculator</a>
+        <a href="/percentage-calculator/">Percentage Calculator</a>
+        <a href="/gpa-calculator/">GPA Calculator</a>
+        <a href="/cgpa-calculator/">CGPA Calculator</a>
+        <a href="/calculators/">More Calculators →</a>
+      </div>
+      <div>
+        <h2>Resources</h2>
+        <a href="/help-&-faq/">Help & FAQ</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-&-conditions/">Terms & Conditions</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <a href="/about-us/">About Us</a>
+        <a href="/contact/">Contact</a>
+        <a href="/careers/">Careers</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> ToolsDara.online. All rights reserved.</span>
+      <span>Built for students. Built for everyone.</span>
+    </div>
+  </footer>
+</body>
+</html>

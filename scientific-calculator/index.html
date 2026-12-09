@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scientific Calculator - Free Online Scientific Calculator | ToolsDara</title>
+  <meta name="description" content="Use this free online scientific calculator for arithmetic, trigonometry, logarithms, powers, roots, constants and more. Works on desktop and mobile.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="ToolsDara">
+  <link rel="canonical" href="https://toolsdara.online/scientific-calculator/">
+  <meta name="theme-color" content="#2563eb">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Scientific Calculator - Free Online Scientific Calculator">
+  <meta property="og:description" content="Calculate expressions with a free browser-based scientific calculator featuring trigonometry, logarithms, powers, roots and constants.">
+  <meta property="og:url" content="https://toolsdara.online/scientific-calculator/">
+  <meta property="og:site_name" content="ToolsDara">
+  <meta property="og:image" content="https://toolsdara.online/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"Scientific Calculator",
+    "url":"https://toolsdara.online/scientific-calculator/",
+    "description":"Free online scientific calculator for arithmetic, trigonometry, logarithms, powers, roots and mathematical constants.",
+    "applicationCategory":"EducationalApplication",
+    "operatingSystem":"Any",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+    "publisher":{"@type":"Organization","name":"ToolsDara"}
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="ToolsDara home">
+        <span class="brand-mark" aria-hidden="true">▦</span>
+        <span>ToolsDara<span class="brand-dot">.online</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/calculators/">Calculators</a>
+        <a href="/image-tools/">Image Tools</a>
+        <a href="/converters/">Converters</a>
+        <a href="/all-tools/">All Tools</a>
+        <a href="/about-us/">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode">☼</button>
+        <a class="button button-primary desktop-explore" href="/all-tools/">Explore Tools →</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container">
+        <a href="/calculators/">Calculators</a>
+        <a href="/image-tools/">Image Tools</a>
+        <a href="/converters/">Converters</a>
+        <a href="/all-tools/">All Tools</a>
+        <a href="/about-us/">About</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>›</span>
+          <a href="/calculators/">Calculators</a><span>›</span>
+          <span aria-current="page">Scientific Calculator</span>
+        </nav>
+
+        <div class="page-intro">
+          <div class="page-icon" aria-hidden="true">∑</div>
+          <div>
+            <p class="eyebrow">Free online calculator</p>
+            <h1>Scientific Calculator</h1>
+            <p class="lead">Perform advanced calculations with trigonometric functions, logarithms, powers, roots, constants and standard arithmetic.</p>
+            <div class="trust-row">
+              <span>✓ Free to use</span>
+              <span>✓ No installation</span>
+              <span>✓ Mobile friendly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="calculators" aria-labelledby="calculator-title">
+      <div class="container calculator-layout">
+        <article class="calculator-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">Scientific calculator</p>
+              <h2 id="calculator-title">Calculate an expression</h2>
+            </div>
+            <span class="status-dot" aria-label="Calculator ready"></span>
+          </div>
+
+          <div class="calculator-shell">
+            <div class="display-wrap">
+              <div class="display-mode-row">
+                <span id="memoryIndicator" class="memory-indicator" aria-live="polite">M: 0</span>
+                <span id="angleIndicator">DEG</span>
+              </div>
+              <input id="display" class="calculator-display" type="text" inputmode="decimal"
+                     aria-label="Calculator display" autocomplete="off" spellcheck="false"
+                     placeholder="0" readonly>
+            </div>
+
+            <div class="calculator-toolbar" role="group" aria-label="Calculator settings">
+              <button class="mode-button active" type="button" data-action="angle" data-value="DEG" aria-pressed="true">DEG</button>
+              <button class="mode-button" type="button" data-action="angle" data-value="RAD" aria-pressed="false">RAD</button>
+              <button class="utility-button" type="button" data-action="memory-clear">MC</button>
+              <button class="utility-button" type="button" data-action="memory-recall">MR</button>
+              <button class="utility-button" type="button" data-action="memory-add">M+</button>
+              <button class="utility-button" type="button" data-action="memory-subtract">M−</button>
+            </div>
+
+            <div class="scientific-keypad" aria-label="Scientific calculator keypad">
+              <button class="key function-key" data-action="constant" data-value="pi">π</button>
+              <button class="key function-key" data-action="constant" data-value="e">e</button>
+              <button class="key function-key" data-action="function" data-value="sin">sin</button>
+              <button class="key function-key" data-action="function" data-value="cos">cos</button>
+              <button class="key function-key" data-action="function" data-value="tan">tan</button>
+
+              <button class="key function-key" data-action="function" data-value="asin">sin⁻¹</button>
+              <button class="key function-key" data-action="function" data-value="acos">cos⁻¹</button>
+              <button class="key function-key" data-action="function" data-value="atan">tan⁻¹</button>
+              <button class="key function-key" data-action="function" data-value="log">log</button>
+              <button class="key function-key" data-action="function" data-value="ln">ln</button>
+
+              <button class="key function-key" data-action="function" data-value="sqrt">√</button>
+              <button class="key function-key" data-action="square">x²</button>
+              <button class="key function-key" data-action="power">xʸ</button>
+              <button class="key function-key" data-action="function" data-value="abs">|x|</button>
+              <button class="key function-key" data-action="factorial">x!</button>
+
+              <button class="key utility-key" data-action="clear">AC</button>
+              <button class="key utility-key" data-action="backspace">⌫</button>
+              <button class="key" data-action="paren" data-value="(">(</button>
+              <button class="key" data-action="paren" data-value=")">)</button>
+              <button class="key operator-key" data-action="operator" data-value="/">÷</button>
+
+              <button class="key" data-action="number" data-value="7">7</button>
+              <button class="key" data-action="number" data-value="8">8</button>
+              <button class="key" data-action="number" data-value="9">9</button>
+              <button class="key operator-key" data-action="operator" data-value="*">×</button>
+              <button class="key operator-key" data-action="operator" data-value="-">−</button>
+
+              <button class="key" data-action="number" data-value="4">4</button>
+              <button class="key" data-action="number" data-value="5">5</button>
+              <button class="key" data-action="number" data-value="6">6</button>
+              <button class="key operator-key" data-action="operator" data-value="+">+</button>
+              <button class="key operator-key" data-action="operator" data-value="%">%</button>
+
+              <button class="key" data-action="number" data-value="1">1</button>
+              <button class="key" data-action="number" data-value="2">2</button>
+              <button class="key" data-action="number" data-value="3">3</button>
+              <button class="key" data-action="number" data-value=".">.</button>
+              <button class="key equals-key" data-action="equals">=</button>
+
+              <button class="key zero-key" data-action="number" data-value="0">0</button>
+              <button class="key" data-action="sign">±</button>
+              <button class="key" data-action="constant" data-value="ans">Ans</button>
+            </div>
+
+            <p class="calculator-help">Keyboard supported: numbers, <kbd>+</kbd> <kbd>−</kbd> <kbd>*</kbd> <kbd>/</kbd>, parentheses, <kbd>Enter</kbd>, <kbd>Esc</kbd> and <kbd>Backspace</kbd>.</p>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+          </div>
+        </article>
+
+        <aside class="sidebar-stack" aria-label="Helpful scientific calculator information">
+          <section class="info-card">
+            <h2>Quick tips</h2>
+            <ul>
+              <li>Choose DEG or RAD for trigonometric functions.</li>
+              <li>Use π and e for common mathematical constants.</li>
+              <li>Use Ans to reuse your previous result.</li>
+            </ul>
+          </section>
+
+          <section class="info-card">
+            <h2>Need help?</h2>
+            <p>Learn how scientific calculator functions work and how to enter expressions correctly.</p>
+            <a class="text-link" href="#how-to-use">View guide →</a>
+          </section>
+
+          <section class="info-card">
+            <h2>Related tools</h2>
+            <div class="mini-links">
+              <a href="/percentage-calculator/">Percentage Calculator <span>→</span></a>
+              <a href="/fraction-calculator/">Fraction Calculator <span>→</span></a>
+              <a href="/age-calculator/">Age Calculator <span>→</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="related-section" id="all-tools" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Explore more</p>
+            <h2 id="related-title">Related Tools</h2>
+            <p>Useful calculators and utilities for everyday tasks.</p>
+          </div>
+          <a class="text-link" href="/all-tools/">View all tools →</a>
+        </div>
+
+        <div class="tool-grid" id="tools">
+          <a class="tool-card" href="/percentage-calculator/"><span class="tool-icon green">%</span><h3>Percentage Calculator</h3><p>Calculate percentages, discounts, markups and more.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/gpa-calculator/"><span class="tool-icon purple">▣</span><h3>GPA Calculator</h3><p>Calculate GPA based on grades and credit hours.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/cgpa-calculator/"><span class="tool-icon blue">▥</span><h3>CGPA Calculator</h3><p>Find your CGPA quickly with an easy-to-use tool.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/fraction-calculator/"><span class="tool-icon orange">½</span><h3>Fraction Calculator</h3><p>Add, subtract, multiply and divide fractions.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/age-calculator/"><span class="tool-icon teal">∑</span><h3>Age Calculator</h3><p>Calculate exact age in years, months and days.</p><span class="text-link">Open Tool →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="about" aria-labelledby="about-title">
+      <div class="container content-layout">
+        <article class="prose">
+          <p class="eyebrow">About this calculator</p>
+          <h2 id="about-title">What is a scientific calculator?</h2>
+          <p>A scientific calculator is designed for calculations beyond basic addition, subtraction, multiplication and division. It commonly includes trigonometric functions, logarithms, powers, roots, constants and other mathematical operations.</p>
+
+          <h2 id="how-to-use">How to use the scientific calculator</h2>
+          <ol>
+            <li><strong>Enter numbers.</strong> Use the keypad or your keyboard to enter an expression.</li>
+            <li><strong>Choose an angle mode.</strong> Select DEG for degrees or RAD for radians before using trigonometric functions.</li>
+            <li><strong>Use scientific functions.</strong> Try sin, cos, tan, logarithms, square roots, powers, factorials and constants such as π and e.</li>
+            <li><strong>Calculate.</strong> Press the equals button or Enter to evaluate the expression.</li>
+          </ol>
+
+          <h2>Scientific calculator functions</h2>
+          <p>This calculator supports standard arithmetic, percentages, parentheses, powers, square roots, factorials, absolute value, common logarithms, natural logarithms and direct or inverse trigonometric functions.</p>
+
+          <h2>Degrees and radians</h2>
+          <p>Trigonometric functions can use either degrees or radians. For example, sin(90) equals 1 in degree mode, while sin(π/2) equals 1 in radian mode.</p>
+
+          <h2>How calculations are handled</h2>
+          <p>Calculations are performed directly in your browser. The calculator does not require an account or server-side calculation service for normal use.</p>
+
+          <section class="faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <details>
+              <summary>Is this scientific calculator free?</summary>
+              <p>Yes. The calculator is designed as a free browser-based tool.</p>
+            </details>
+            <details>
+              <summary>Does it support degrees and radians?</summary>
+              <p>Yes. Use the DEG and RAD controls above the keypad to switch angle modes.</p>
+            </details>
+            <details>
+              <summary>Can I use it on a phone?</summary>
+              <p>Yes. The responsive layout adapts the scientific keypad for smaller screens.</p>
+            </details>
+          </section>
+        </article>
+
+        <aside class="quick-links" aria-label="Quick links">
+          <h2>Quick Links</h2>
+          <a href="/scientific-calculator/">Scientific Calculator <span>›</span></a>
+          <a href="/percentage-calculator/">Percentage Calculator <span>›</span></a>
+          <a href="/gpa-calculator/">GPA Calculator <span>›</span></a>
+          <a href="/age-calculator/">Age Calculator <span>›</span></a>
+          <a href="#faq">FAQ <span>›</span></a>
+          <div class="did-you-know">
+            <strong>Did you know?</strong>
+            <p>Separating HTML, CSS and JavaScript makes a calculator site easier to maintain and scale.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="https://toolsdara.online">
+          <span class="brand-mark">▦</span>
+          <span>ToolsDara<span class="brand-dot">.online</span></span>
+        </a>
+        <p>Free online tools for a smarter, simpler you.</p>
+      </div>
+      <div>
+        <h2>Calculators</h2>
+        <a href="/scientific-calculator/">Scientific Calculator</a>
+        <a href="/percentage-calculator/">Percentage Calculator</a>
+        <a href="/gpa-calculator/">GPA Calculator</a>
+        <a href="/cgpa-calculator/">CGPA Calculator</a>
+        <a href="/calculators/">More Calculators →</a>
+      </div>
+      <div>
+        <h2>Resources</h2>
+        <a href="/help-&-faq/">Help & FAQ</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-&-conditions/">Terms & Conditions</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <a href="/about-us/">About Us</a>
+        <a href="/contact/">Contact</a>
+        <a href="/careers/">Careers</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> ToolsDara.online. All rights reserved.</span>
+      <span>Built for students. Built for everyone.</span>
+    </div>
+  </footer>
+</body>
+</html>

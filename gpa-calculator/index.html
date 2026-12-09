@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPA Calculator - Free College GPA Calculator | ToolsDara</title>
+  <meta name="description" content="Calculate your GPA online for free using course grades and credit hours. Add or remove courses and get your weighted GPA instantly.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="ToolsDara">
+  <link rel="canonical" href="https://toolsdara.online/gpa-calculator/">
+  <meta name="theme-color" content="#2563eb">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GPA Calculator - Free College GPA Calculator">
+  <meta property="og:description" content="Calculate your weighted GPA from course grades and credit hours with this free, responsive GPA calculator.">
+  <meta property="og:url" content="https://toolsdara.online/gpa-calculator/">
+  <meta property="og:site_name" content="ToolsDara">
+  <meta property="og:image" content="https://toolsdara.online/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"GPA Calculator",
+    "url":"https://toolsdara.online/gpa-calculator/",
+    "description":"Free online GPA calculator using course grades and credit hours.",
+    "applicationCategory":"EducationalApplication",
+    "operatingSystem":"Any",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+    "publisher":{"@type":"Organization","name":"ToolsDara"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {
+        "@type":"Question",
+        "name":"How is GPA calculated?",
+        "acceptedAnswer":{"@type":"Answer","text":"GPA is calculated by multiplying each course's grade points by its credit hours, adding those quality points, and dividing by the total number of credit hours."}
+      },
+      {
+        "@type":"Question",
+        "name":"What GPA scale does this calculator use?",
+        "acceptedAnswer":{"@type":"Answer","text":"This calculator uses a standard 4.0 scale with A+ and A worth 4.0, followed by plus and minus grades down to F at 0.0."}
+      },
+      {
+        "@type":"Question",
+        "name":"Does the GPA calculator store my grades?",
+        "acceptedAnswer":{"@type":"Answer","text":"No server-side storage is implemented. Calculations are performed in your browser."}
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="ToolsDara home">
+        <span class="brand-mark" aria-hidden="true">▦</span>
+        <span>ToolsDara<span class="brand-dot">.online</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/calculators/">Calculators</a>
+        <a href="/image-tools/">Image Tools</a>
+        <a href="/converters/">Converters</a>
+        <a href="/all-tools/">All Tools</a>
+        <a href="/about-us/">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode">☼</button>
+        <a class="button button-primary desktop-explore" href="/all-tools/">Explore Tools →</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container">
+        <a href="/calculators/">Calculators</a>
+        <a href="/image-tools/">Image Tools</a>
+        <a href="/converters/">Converters</a>
+        <a href="/all-tools/">All Tools</a>
+        <a href="/about-us/">About</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>›</span>
+          <a href="/calculators/">Calculators</a><span>›</span>
+          <span aria-current="page">GPA Calculator</span>
+        </nav>
+
+        <div class="page-intro">
+          <div class="page-icon" aria-hidden="true">▣</div>
+          <div>
+            <p class="eyebrow">Free online calculator</p>
+            <h1>GPA Calculator</h1>
+            <p class="lead">Calculate your weighted grade point average using course grades and credit hours on a standard 4.0 scale.</p>
+            <div class="trust-row">
+              <span>✓ Free to use</span>
+              <span>✓ No installation</span>
+              <span>✓ Mobile friendly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section" aria-labelledby="calculator-title">
+      <div class="container calculator-layout">
+        <article class="calculator-card" id="calculators">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">GPA calculator</p>
+              <h2 id="calculator-title">Calculate your GPA</h2>
+            </div>
+            <span class="status-dot" aria-label="Calculator ready"></span>
+          </div>
+
+          <form id="gpaForm" novalidate>
+            <div class="course-list" id="courseList" aria-label="Courses"></div>
+
+            <div class="form-actions">
+              <button class="button button-ghost" id="addCourse" type="button">+ Add Course</button>
+              <button class="button button-primary button-large" type="submit">Calculate GPA →</button>
+              <button class="button button-ghost button-large" id="resetButton" type="reset">Clear</button>
+            </div>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+          </form>
+
+          <section class="result-panel" id="resultPanel" aria-live="polite" aria-atomic="true" hidden>
+            <div class="result-number">
+              <span id="gpaValue">0.00</span>
+              <small>GPA</small>
+            </div>
+            <div>
+              <p class="result-label">Your weighted GPA</p>
+              <h3 id="gpaHeading">4.0 scale</h3>
+              <p id="gpaMessage">Add your courses to calculate your GPA.</p>
+              <p><strong id="courseCount">0</strong> courses · <strong id="totalCredits">0</strong> total credit hours</p>
+            </div>
+          </section>
+
+          <div class="grade-scale" aria-label="4.0 GPA grade point reference">
+            <div><span>A / A+</span><strong>4.0</strong></div>
+            <div><span>B+</span><strong>3.3</strong></div>
+            <div><span>B</span><strong>3.0</strong></div>
+            <div><span>C+</span><strong>2.3</strong></div>
+            <div><span>F</span><strong>0.0</strong></div>
+          </div>
+
+          <p class="calculator-note">This calculator uses a standard 4.0 grading scale. Schools may use different grade-point values or weighting rules.</p>
+        </article>
+
+        <aside class="sidebar-stack" aria-label="Helpful GPA information">
+          <section class="info-card">
+            <h2>Quick tips</h2>
+            <ul>
+              <li>Enter the credit hours for every course.</li>
+              <li>Select the final grade earned in each course.</li>
+              <li>Use your institution's grading policy when it differs from the standard 4.0 scale.</li>
+            </ul>
+          </section>
+
+          <section class="info-card">
+            <h2>How it works</h2>
+            <p>Each course is weighted by its credit hours, so a four-credit course contributes more to GPA than a one-credit course.</p>
+            <a class="text-link" href="#how-to-use">View guide →</a>
+          </section>
+
+          <section class="info-card">
+            <h2>Related tools</h2>
+            <div class="mini-links">
+              <a href="/cgpa-calculator/">CGPA Calculator <span>→</span></a>
+              <a href="/percentage-calculator/">Percentage Calculator <span>→</span></a>
+              <a href="/age-calculator/">Age Calculator <span>→</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="related-section" id="all-tools" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Explore more</p>
+            <h2 id="related-title">Related Tools</h2>
+            <p>Useful calculators and utilities for everyday tasks.</p>
+          </div>
+          <a class="text-link" href="/all-tools/">View all tools →</a>
+        </div>
+
+        <div class="tool-grid" id="tools">
+          <a class="tool-card" href="/percentage-calculator/"><span class="tool-icon green">%</span><h3>Percentage Calculator</h3><p>Calculate percentages, discounts, markups and more.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/cgpa-calculator/"><span class="tool-icon purple">▣</span><h3>CGPA Calculator</h3><p>Find your cumulative grade point average quickly.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/fraction-calculator/"><span class="tool-icon blue">▥</span><h3>Fraction Calculator</h3><p>Add, subtract, multiply and divide fractions.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/age-calculator/"><span class="tool-icon orange">½</span><h3>Age Calculator</h3><p>Calculate exact age in years, months and days.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/bmi-calculator/"><span class="tool-icon teal">▣</span><h3>BMI Calculator</h3><p>Calculate Body Mass Index using metric or imperial units.</p><span class="text-link">Open Tool →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="about" aria-labelledby="about-title">
+      <div class="container content-layout">
+        <article class="prose">
+          <p class="eyebrow">About this calculator</p>
+          <h2 id="about-title">What is a GPA calculator?</h2>
+          <p>A GPA calculator estimates your grade point average from individual course grades and credit hours. It uses a weighted average so courses with more credit hours have a larger effect on the final GPA.</p>
+
+          <h2 id="how-to-use">How to use the GPA calculator</h2>
+          <ol>
+            <li><strong>Add your courses.</strong> Use the Add Course button for every class included in the GPA you want to calculate.</li>
+            <li><strong>Enter credit hours.</strong> Enter the number of credits assigned to each course.</li>
+            <li><strong>Select your grades.</strong> Choose the grade you received from the 4.0-scale list.</li>
+            <li><strong>Calculate.</strong> Press Calculate GPA to see the weighted result.</li>
+          </ol>
+
+          <h2>How is GPA calculated?</h2>
+          <p>The basic formula is: <strong>GPA = total quality points ÷ total credit hours</strong>. Quality points for a course are calculated by multiplying its grade-point value by the number of credit hours.</p>
+          <p>For example, a 3-credit course with a 4.0 grade-point value contributes 12 quality points. The calculator repeats this for each course and divides the total quality points by all included credit hours.</p>
+
+          <h2>Understanding the 4.0 GPA scale</h2>
+          <p>A common 4.0 scale assigns 4.0 points to A-level grades, with lower point values for B, C, D and F grades. Plus and minus grades can have intermediate values such as 3.3 or 2.7. Your school may use a different scale, so check its academic catalog or registrar guidance for official calculations.</p>
+
+          <h2>GPA versus CGPA</h2>
+          <p>GPA commonly describes performance for a single term or a selected group of courses. CGPA generally refers to a cumulative average across multiple terms. The exact definitions can vary between schools and countries.</p>
+
+          <h2>Frequently asked questions</h2>
+          <section class="faq" id="faq" aria-labelledby="faq-title">
+            <h3 id="faq-title" hidden>GPA calculator FAQs</h3>
+            <details>
+              <summary>Is this GPA calculator free?</summary>
+              <p>Yes. It is designed as a free client-side calculator and does not require an account.</p>
+            </details>
+            <details>
+              <summary>Does the GPA calculator store my grades?</summary>
+              <p>No server-side storage is implemented. The calculations happen in your browser.</p>
+            </details>
+            <details>
+              <summary>What if my college uses a different grading scale?</summary>
+              <p>Use your institution's official grade-point conversion. This calculator is designed around a common 4.0 scale and may not match every school's policy.</p>
+            </details>
+          </section>
+        </article>
+
+        <aside class="quick-links" aria-label="Quick links">
+          <h2>Quick Links</h2>
+          <a href="/gpa-calculator/">GPA Calculator <span>›</span></a>
+          <a href="/cgpa-calculator/">CGPA Calculator <span>›</span></a>
+          <a href="/percentage-calculator/">Percentage Calculator <span>›</span></a>
+          <a href="/age-calculator/">Age Calculator <span>›</span></a>
+          <a href="#faq">FAQ <span>›</span></a>
+          <div class="did-you-know">
+            <strong>Did you know?</strong>
+            <p>Separating HTML, CSS and JavaScript makes a calculator site much easier to maintain and expand.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="/">
+          <span class="brand-mark">▦</span>
+          <span>ToolsDara<span class="brand-dot">.online</span></span>
+        </a>
+        <p>Free online tools for a smarter, simpler you.</p>
+      </div>
+      <div>
+        <h2>Calculators</h2>
+        <a href="/bmi-calculator/">BMI Calculator</a>
+        <a href="/percentage-calculator/">Percentage Calculator</a>
+        <a href="/gpa-calculator/">GPA Calculator</a>
+        <a href="/cgpa-calculator/">CGPA Calculator</a>
+        <a href="/calculators/">More Calculators →</a>
+      </div>
+      <div>
+        <h2>Resources</h2>
+        <a href="/help-&-faq/">Help &amp; FAQ</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-&-conditions/">Terms &amp; Conditions</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <a href="/about-us/">About Us</a>
+        <a href="/contact/">Contact</a>
+        <a href="/careers/">Careers</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> ToolsDara.online. All rights reserved.</span>
+      <span>Built for students. Built for everyone.</span>
+    </div>
+  </footer>
+</body>
+</html>

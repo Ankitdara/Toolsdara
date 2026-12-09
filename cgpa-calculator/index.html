@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- =========================================================
+       HEAD / SEO
+       ========================================================= -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CGPA Calculator - Free Online CGPA Calculator | ToolsDara</title>
+  <meta name="description" content="Calculate your Cumulative GPA (CGPA) instantly with this free responsive CGPA calculator. Add subjects, enter credit hours and grade points, and switch between 10-point and 4-point scales.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="ToolsDara">
+  <link rel="canonical" href="https://toolsdara.online/cgpa-calculator/">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- Social sharing metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CGPA Calculator - Free Online CGPA Calculator">
+  <meta property="og:description" content="Calculate your CGPA quickly with a free mobile-friendly calculator.">
+  <meta property="og:url" content="https://toolsdara.online/cgpa-calculator/">
+  <meta property="og:site_name" content="ToolsDara">
+  <meta property="og:image" content="https://toolsdara.online/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+
+  <!-- Structured data: keep it synchronized with the visible page. -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"CGPA Calculator",
+    "url":"https://toolsdara.online/cgpa-calculator/",
+    "description":"Free online CGPA calculator with 10-point and 4-point grading scales.",
+    "applicationCategory":"EducationApplication",
+    "operatingSystem":"Any",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+    "publisher":{"@type":"Organization","name":"ToolsDara"}
+  }
+  </script>
+</head>
+
+<body>
+  <!-- =========================================================
+       SITE HEADER
+       Semantic header + nav for global navigation.
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="ToolsDara home">
+        <span class="brand-mark" aria-hidden="true">▦</span>
+        <span>ToolsDara<span class="brand-dot">.online</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#calculators">Calculators</a>
+        <a href="#tools">Image Tools</a>
+        <a href="#converters">Converters</a>
+        <a href="#all-tools">All Tools</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode">☼</button>
+        <a class="button button-primary desktop-explore" href="#all-tools">Explore Tools →</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile navigation -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container">
+        <a href="#calculators">Calculators</a>
+        <a href="#tools">Image Tools</a>
+        <a href="#converters">Converters</a>
+        <a href="#all-tools">All Tools</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         PAGE INTRO
+         Keep exactly one strong H1 on each calculator page.
+         ========================================================= -->
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>›</span>
+          <a href="#calculators">Calculators</a><span>›</span>
+          <span aria-current="page">CGPA Calculator</span>
+        </nav>
+
+        <div class="page-intro">
+          <div class="page-icon" aria-hidden="true">▥</div>
+          <div>
+            <p class="eyebrow">Free online calculator</p>
+            <h1>CGPA Calculator</h1>
+            <p class="lead">Calculate your Cumulative GPA in seconds by adding your subjects, credit hours and grade points on a 10-point or 4-point scale.</p>
+            <div class="trust-row">
+              <span>✓ Free to use</span>
+              <span>✓ No installation</span>
+              <span>✓ Mobile friendly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CALCULATOR
+         Main interactive tool + contextual sidebar.
+         ========================================================= -->
+    <section class="tool-section" aria-labelledby="calculator-title">
+      <div class="container calculator-layout">
+        <article class="calculator-card" id="calculators">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">CGPA calculator</p>
+              <h2 id="calculator-title">Calculate your CGPA</h2>
+            </div>
+            <span class="status-dot" aria-label="Calculator ready"></span>
+          </div>
+
+          <div class="unit-switcher" role="group" aria-label="Grading scale">
+            <button class="unit-button active" type="button" data-scale="10" aria-pressed="true">10-Point Scale</button>
+            <button class="unit-button" type="button" data-scale="4" aria-pressed="false">4-Point Scale</button>
+          </div>
+
+          <form id="cgpaForm" novalidate>
+            <div class="table-scroll">
+              <table class="cgpa-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Credit Hours</th>
+                    <th scope="col">Grade Point</th>
+                    <th scope="col" class="col-remove"><span class="sr-only">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody id="subjectRows">
+                  <tr>
+                    <td><input type="text" class="subject-input" placeholder="e.g. Mathematics" aria-label="Subject name"></td>
+                    <td><input type="number" class="credit-input" min="0.5" max="10" step="0.5" placeholder="e.g. 4" aria-label="Credit hours" required></td>
+                    <td><input type="number" class="grade-input" min="0" max="10" step="0.1" placeholder="e.g. 8.5" aria-label="Grade point" required></td>
+                    <td class="col-remove"><button type="button" class="remove-row-btn" aria-label="Remove this subject row">✕</button></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="subject-input" placeholder="e.g. Physics" aria-label="Subject name"></td>
+                    <td><input type="number" class="credit-input" min="0.5" max="10" step="0.5" placeholder="e.g. 3" aria-label="Credit hours" required></td>
+                    <td><input type="number" class="grade-input" min="0" max="10" step="0.1" placeholder="e.g. 7.5" aria-label="Grade point" required></td>
+                    <td class="col-remove"><button type="button" class="remove-row-btn" aria-label="Remove this subject row">✕</button></td>
+                  </tr>
+                  <tr>
+                    <td><input type="text" class="subject-input" placeholder="e.g. English" aria-label="Subject name"></td>
+                    <td><input type="number" class="credit-input" min="0.5" max="10" step="0.5" placeholder="e.g. 2" aria-label="Credit hours" required></td>
+                    <td><input type="number" class="grade-input" min="0" max="10" step="0.1" placeholder="e.g. 9" aria-label="Grade point" required></td>
+                    <td class="col-remove"><button type="button" class="remove-row-btn" aria-label="Remove this subject row">✕</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-actions">
+              <button class="button button-ghost" id="addRowBtn" type="button">+ Add Subject</button>
+              <p class="disclaimer" style="margin:0;">Add as many subjects or semesters as you need.</p>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-primary button-large" type="submit">Calculate CGPA →</button>
+              <button class="button button-ghost button-large" id="resetButton" type="reset">Clear</button>
+            </div>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+          </form>
+
+          <section class="result-panel" id="resultPanel" aria-live="polite" aria-atomic="true" hidden>
+            <div class="result-number">
+              <span id="cgpaValue">0.00</span>
+              <small id="cgpaScaleLabel">/ 10</small>
+            </div>
+            <div>
+              <p class="result-label">Your CGPA category</p>
+              <h3 id="cgpaCategory">—</h3>
+              <p id="cgpaMessage"></p>
+            </div>
+            <div class="result-secondary">
+              <div>
+                <span>Total credit hours</span>
+                <strong id="totalCredits">0</strong>
+              </div>
+              <div id="percentageWrap" hidden>
+                <span>Equivalent percentage</span>
+                <strong id="equivalentPercentage">0%</strong>
+              </div>
+            </div>
+          </section>
+
+          <div class="cgpa-scale" aria-label="10-point CGPA category reference">
+            <div><span>Below Average</span><strong>&lt; 5</strong></div>
+            <div><span>Average</span><strong>5–6.9</strong></div>
+            <div><span>Good to Excellent</span><strong>7–8.9</strong></div>
+            <div><span>Outstanding</span><strong>9–10</strong></div>
+          </div>
+
+          <p class="disclaimer">CGPA is a general academic screening measure. Grading scales and classification labels vary between institutions, so always confirm against your official transcript.</p>
+        </article>
+
+        <aside class="sidebar-stack" aria-label="Helpful CGPA information">
+          <section class="info-card">
+            <h2>Quick tips</h2>
+            <ul>
+              <li>Enter credit hours and grade points for each subject.</li>
+              <li>Switch between 10-point and 4-point grading scales.</li>
+              <li>Add or remove subject rows as needed.</li>
+            </ul>
+          </section>
+
+          <section class="info-card">
+            <h2>Need help?</h2>
+            <p>Learn about the CGPA formula, scales and how it differs from GPA.</p>
+            <a class="text-link" href="#how-to-use">View guide →</a>
+          </section>
+
+          <section class="info-card">
+            <h2>Related tools</h2>
+            <div class="mini-links">
+              <a href="/gpa-calculator/">GPA Calculator <span>→</span></a>
+              <a href="/percentage-calculator/">Percentage Calculator <span>→</span></a>
+              <a href="/bmi-calculator/">BMI Calculator <span>→</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RELATED TOOLS
+         Reusable component for every calculator page.
+         ========================================================= -->
+    <section class="related-section" id="all-tools" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Explore more</p>
+            <h2 id="related-title">Related Tools</h2>
+            <p>Useful calculators and utilities for everyday tasks.</p>
+          </div>
+          <a class="text-link" href="#all-tools">View all tools →</a>
+        </div>
+
+        <div class="tool-grid" id="tools">
+          <a class="tool-card" href="/gpa-calculator/"><span class="tool-icon purple">▣</span><h3>GPA Calculator</h3><p>Calculate GPA based on grades and credit hours.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/bmi-calculator/"><span class="tool-icon blue">⚖</span><h3>BMI Calculator</h3><p>Check your Body Mass Index in metric or imperial units.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/percentage-calculator/"><span class="tool-icon green">%</span><h3>Percentage Calculator</h3><p>Calculate percentages, discounts, markups and more.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/fraction-calculator/"><span class="tool-icon orange">½</span><h3>Fraction Calculator</h3><p>Add, subtract, multiply and divide fractions.</p><span class="text-link">Open Tool →</span></a>
+          <a class="tool-card" href="/age-calculator/"><span class="tool-icon teal">▣</span><h3>Age Calculator</h3><p>Calculate exact age in years, months and days.</p><span class="text-link">Open Tool →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LONG-FORM SEO CONTENT
+         Helpful content supports search intent without keyword stuffing.
+         ========================================================= -->
+    <section class="content-section" id="about" aria-labelledby="about-title">
+      <div class="container content-layout">
+        <article class="prose">
+          <p class="eyebrow">About this calculator</p>
+          <h2 id="about-title">What is a CGPA calculator?</h2>
+          <p>A CGPA calculator estimates Cumulative Grade Point Average using the credit hours and grade points of every subject or semester a student has completed. CGPA is a widely used measure that summarizes overall academic performance across multiple courses.</p>
+
+          <h2 id="how-to-use">How to use the CGPA calculator</h2>
+          <ol>
+            <li><strong>Select a grading scale.</strong> Choose the 10-point or 4-point scale used by your institution.</li>
+            <li><strong>Add your subjects.</strong> Enter the credit hours and grade point for each subject, and add more rows if needed.</li>
+            <li><strong>Calculate.</strong> Press Calculate CGPA to see your result.</li>
+            <li><strong>Interpret carefully.</strong> Compare the result against your institution's official grading policy.</li>
+          </ol>
+
+          <h2>How is CGPA calculated?</h2>
+          <p>CGPA is calculated by multiplying the credit hours of each subject by its grade point, summing those values, and dividing by the total credit hours across all subjects. This weights subjects with more credits more heavily in the final average.</p>
+
+          <h2>CGPA categories</h2>
+          <p>On a common 10-point scale, a CGPA below 5 is generally considered below average, 5 to 6.9 is average, 7 to 8.9 is good to excellent, and 9 and above is outstanding. Institutions may define their own boundaries.</p>
+
+          <h2>CGPA vs GPA</h2>
+          <p>GPA typically reflects performance in a single semester or term, while CGPA is a cumulative figure that reflects performance across every semester completed so far.</p>
+
+          <h2>Important limitations</h2>
+          <p>CGPA is an academic screening measure and does not capture every aspect of a student's abilities. Grading scales, credit weighting and classification labels can vary significantly between institutions and countries.</p>
+
+          <section class="faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <details>
+              <summary>Is this CGPA calculator free?</summary>
+              <p>Yes. It is designed as a free client-side calculator.</p>
+            </details>
+            <details>
+              <summary>Does the calculator store my grades?</summary>
+              <p>No server-side storage is implemented. Calculations happen in your browser.</p>
+            </details>
+            <details>
+              <summary>Can I use both 10-point and 4-point scales?</summary>
+              <p>Yes. Use the scale switcher above the form to change the grading scale before calculating.</p>
+            </details>
+            <details>
+              <summary>Can I convert CGPA to a percentage?</summary>
+              <p>When using the 10-point scale, the calculator also shows an approximate equivalent percentage alongside your CGPA.</p>
+            </details>
+          </section>
+        </article>
+
+        <aside class="quick-links" aria-label="Quick links">
+          <h2>Quick Links</h2>
+          <a href="/cgpa-calculator/">CGPA Calculator <span>›</span></a>
+          <a href="/gpa-calculator/">GPA Calculator <span>›</span></a>
+          <a href="/percentage-calculator/">Percentage Calculator <span>›</span></a>
+          <a href="/bmi-calculator/">BMI Calculator <span>›</span></a>
+          <a href="#faq">FAQ <span>›</span></a>
+          <div class="did-you-know">
+            <strong>Did you know?</strong>
+            <p>Weighting each subject by its credit hours gives a more accurate CGPA than a simple average of grade points.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SITE FOOTER
+       Reusable global footer with navigation and trust links.
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="https://toolsdara.online">
+          <span class="brand-mark">▦</span>
+          <span>ToolsDara<span class="brand-dot">.online</span></span>
+        </a>
+        <p>Free online tools for a smarter, simpler you.</p>
+      </div>
+      <div>
+        <h2>Calculators</h2>
+        <a href="/bmi-calculator/">BMI Calculator</a>
+        <a href="/percentage-calculator/">Percentage Calculator</a>
+        <a href="/gpa-calculator/">GPA Calculator</a>
+        <a href="/cgpa-calculator/">CGPA Calculator</a>
+        <a href="/calculators/">More Calculators →</a>
+      </div>
+      <div>
+        <h2>Resources</h2>
+        <a href="/help-&-faq/">Help & FAQ</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-&-conditions/">Terms & Conditions</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <a href="/about-us/">About Us</a>
+        <a href="/contact/">Contact</a>
+        <a href="/careers/">Careers</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> ToolsDara.online. All rights reserved.</span>
+      <span>Built for students. Built for everyone.</span>
+    </div>
+  </footer>
+</body>
+</html>
